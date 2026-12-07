@@ -1,0 +1,246 @@
+@import "tailwindcss";
+
+/* Dark mode is class-based so the header toggle can override the system setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================
+   Design tokens — every color in the app comes from these.
+   ============================================================ */
+:root {
+  --rd-bg: #ffffff;
+  --rd-surface: #f4f4f2;
+  --rd-surface-2: #ebebe7;
+  --rd-line: #e4e4e0;
+  --rd-fg: #0b0b0c;
+  --rd-muted: #5b5b60;
+
+  --rd-brand: #1f5bff;
+  --rd-brand-hover: #1446d6;
+  --rd-brand-fg: #ffffff;
+  --rd-brand-soft: #e8eeff;
+
+  --rd-highlight: #ffc800;
+  --rd-highlight-fg: #0b0b0c;
+
+  /* Filled-black pills (active category, inverse buttons) */
+  --rd-inverse: #0b0b0c;
+  --rd-inverse-fg: #ffffff;
+
+  --rd-success: #16a34a;
+  --rd-warning: #f59e0b;
+  --rd-danger: #ef4444;
+  --rd-danger-strong: #dc2626;
+  --rd-info: #1f5bff;
+
+  /* Grade badges carry white text, so these are AA-safe shades of each hue. */
+  --rd-grade-a: #15803d;
+  --rd-grade-b: #1f5bff;
+  --rd-grade-c: #b45309;
+  --rd-grade-d: #c2410c;
+  --rd-grade-parts: #d1340f;
+
+  --rd-overlay: rgb(11 11 12 / 0.55);
+  /* Always-dark band (Damaged & parts section) */
+  --rd-night: #0b0b0c;
+  --rd-night-line: #2a2a2e;
+  color-scheme: light;
+}
+
+.dark {
+  --rd-bg: #0b0b0c;
+  --rd-surface: #161618;
+  --rd-surface-2: #1f1f22;
+  --rd-line: #2a2a2e;
+  --rd-fg: #f4f4f2;
+  --rd-muted: #a1a1a8;
+
+  --rd-brand: #4d7cff;
+  --rd-brand-hover: #6b92ff;
+  --rd-brand-fg: #ffffff;
+  --rd-brand-soft: #16224a;
+
+  --rd-highlight: #ffc800;
+  --rd-highlight-fg: #0b0b0c;
+
+  --rd-inverse: #f4f4f2;
+  --rd-inverse-fg: #0b0b0c;
+
+  --rd-success: #22c55e;
+  --rd-warning: #fbbf24;
+  --rd-danger: #f87171;
+  --rd-danger-strong: #ef4444;
+  --rd-info: #4d7cff;
+
+  --rd-grade-a: #15803d;
+  --rd-grade-b: #2f5fe8;
+  --rd-grade-c: #b45309;
+  --rd-grade-d: #c2410c;
+  --rd-grade-parts: #d1340f;
+
+  --rd-overlay: rgb(0 0 0 / 0.7);
+  --rd-night: #18181b;
+  --rd-night-line: #2f2f34;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--rd-bg);
+  --color-surface: var(--rd-surface);
+  --color-surface-2: var(--rd-surface-2);
+  --color-line: var(--rd-line);
+  --color-fg: var(--rd-fg);
+  --color-muted: var(--rd-muted);
+  --color-brand: var(--rd-brand);
+  --color-brand-hover: var(--rd-brand-hover);
+  --color-brand-fg: var(--rd-brand-fg);
+  --color-brand-soft: var(--rd-brand-soft);
+  --color-highlight: var(--rd-highlight);
+  --color-highlight-fg: var(--rd-highlight-fg);
+  --color-inverse: var(--rd-inverse);
+  --color-inverse-fg: var(--rd-inverse-fg);
+  --color-success: var(--rd-success);
+  --color-warning: var(--rd-warning);
+  --color-danger: var(--rd-danger);
+  --color-danger-strong: var(--rd-danger-strong);
+  --color-info: var(--rd-info);
+  --color-grade-a: var(--rd-grade-a);
+  --color-grade-b: var(--rd-grade-b);
+  --color-grade-c: var(--rd-grade-c);
+  --color-grade-d: var(--rd-grade-d);
+  --color-grade-parts: var(--rd-grade-parts);
+  --color-overlay: var(--rd-overlay);
+  --color-night: var(--rd-night);
+  --color-night-line: var(--rd-night-line);
+
+  --font-display: "Anton", "Archivo Black", Impact, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --radius-card: 22px;
+  --radius-field: 12px;
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 9rem;
+  }
+  body {
+    background: var(--rd-bg);
+    color: var(--rd-fg);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  :focus-visible {
+    outline: 2px solid var(--rd-brand);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--rd-highlight);
+    color: var(--rd-highlight-fg);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* ============================================================
+   Utilities
+   ============================================================ */
+@utility container-page {
+  width: 100%;
+  max-width: 1400px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (width >= 40rem) { padding-inline: 1.5rem; }
+  @media (width >= 64rem) { padding-inline: 2rem; }
+}
+
+/* Uppercase mono labels: specs, IMEI status, order IDs, refs, timestamps */
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+
+/* Big condensed headings */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 0.92;
+  letter-spacing: 0.005em;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+@utility card {
+  background: var(--rd-surface);
+  border: 1px solid var(--rd-line);
+  border-radius: var(--radius-card);
+}
+
+@utility lift {
+  transition: transform 0.25s cubic-bezier(.2, .8, .2, 1), border-color 0.25s;
+  &:hover { transform: translateY(-3px); }
+}
+
+@utility pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+/* ============================================================
+   Shared transitions (<Transition name="...">)
+   ============================================================ */
+.fade-enter-active, .fade-leave-active { transition: opacity 0.2s ease; }
+.fade-enter-from, .fade-leave-to { opacity: 0; }
+
+.pop-enter-active, .pop-leave-active { transition: opacity 0.2s ease, transform 0.25s cubic-bezier(.2, .8, .2, 1); }
+.pop-enter-from, .pop-leave-to { opacity: 0; transform: translateY(12px) scale(0.98); }
+
+.sheet-enter-active, .sheet-leave-active { transition: transform 0.3s cubic-bezier(.2, .8, .2, 1); }
+.sheet-enter-from, .sheet-leave-to { transform: translateY(100%); }
+
+.drawer-enter-active, .drawer-leave-active { transition: transform 0.3s cubic-bezier(.2, .8, .2, 1); }
+.drawer-enter-from, .drawer-leave-to { transform: translateX(-100%); }
+
+.toast-enter-active, .toast-leave-active { transition: opacity 0.25s ease, transform 0.3s cubic-bezier(.2, .8, .2, 1); }
+.toast-enter-from { opacity: 0; transform: translateY(16px); }
+.toast-leave-to { opacity: 0; transform: translateX(24px); }
+.toast-move { transition: transform 0.3s ease; }
+
+.collapse-enter-active, .collapse-leave-active { transition: grid-template-rows 0.25s ease, opacity 0.2s ease; display: grid; }
+.collapse-enter-from, .collapse-leave-to { grid-template-rows: 0fr; opacity: 0; }
+.collapse-enter-to, .collapse-leave-from { grid-template-rows: 1fr; }
+
+/* Pages with a fixed bottom bar on mobile (listing detail) */
+@media (width < 64rem) {
+  body.has-sticky-bar { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+}
+
+/* v-reveal: sections fade up as they scroll into view */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.8s cubic-bezier(.2, .8, .2, 1); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
